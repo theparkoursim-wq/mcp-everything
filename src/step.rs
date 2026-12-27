@@ -90,7 +90,8 @@ impl Reader<'_> {
                     match self.name()?.as_str() {
                         part @ ("rows" | "columns") => name = format!("{name}.{part}"),
                         _ => {
-                            return self.wrong("`rows` or `columns` before it, not something else,");
+                            return self
+                                .wrong("`rows` or `columns` before it, not something else,");
                         }
                     }
                 }

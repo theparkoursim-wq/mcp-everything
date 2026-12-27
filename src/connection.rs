@@ -382,8 +382,11 @@ impl Take {
             if s.contains('\0') {
                 return Err("has a zero character".into());
             }
+            // A path is turned into a full one later, so its start can't mean anything else.
+            let path = matches!(self.kind, Kind::File | Kind::NewFile | Kind::Folder);
             let start = s.trim_start().chars().next().unwrap_or(' ');
-            if !self.any_start && risky.contains(start) && s.trim().parse::<f64>().is_err() {
+            if !path && !self.any_start && risky.contains(start) && s.trim().parse::<f64>().is_err()
+            {
                 return Err(format!(
                     "can't start with `{start}`, because the program could read it as an instruction"
                 ));
