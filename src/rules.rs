@@ -7,7 +7,14 @@ use crate::step::{Arg, Step};
 
 /// Windows objects whose purpose is to run commands, reach every file or change the system.
 const OBJECTS: &[&str] = &[
+    "hnetcfg",
     "htafile",
+    "javascript",
+    "jscript",
+    "python",
+    "vbscript",
+    "windowsinstaller",
+    "wsman",
     "internetexplorer.application",
     "mmc20.application",
     "msscriptcontrol",
@@ -29,6 +36,9 @@ const OBJECTS: &[&str] = &[
 
 /// Members that run code. They may be called with words written in the file, never with the AI's.
 const CODE: &[&str] = &[
+    "activatemicrosoftapp",
+    "createobject",
+    "createobjectex",
     "ddeexecute",
     "ddeinitiate",
     "ddepoke",
@@ -38,7 +48,15 @@ const CODE: &[&str] = &[
     "eval",
     "evaluate",
     "execute",
+    "executecommand",
     "executeexcel4macro",
+    "executemso",
+    "followhyperlink",
+    "getobject",
+    "invokeverb",
+    "invokeverbex",
+    "navigate",
+    "navigate2",
     "executeglobal",
     "executescript",
     "execwb",
@@ -123,6 +141,16 @@ const FILES: &[&str] = &[
 /// Programs that take any command as an argument.
 const SHELLS: &[&str] = &[
     "bash",
+    "busybox",
+    "csh",
+    "doas",
+    "expect",
+    "explorer",
+    "ksh",
+    "nohup",
+    "start",
+    "tclsh",
+    "tcsh",
     "bitsadmin",
     "certutil",
     "cmd",
@@ -243,16 +271,7 @@ pub fn step(step: &Step) -> Result<(), String> {
         .last()
         .map(|l| plain(&l.name))
         .unwrap_or_default();
-    if step.set.is_some()
-        && [
-            "onaction",
-            "formula",
-            "formular1c1",
-            "formula2",
-            "formulalocal",
-            "formulaarray",
-        ]
-        .contains(&last.as_str())
+    if (last.starts_with("formula") || last.starts_with("onaction"))
         && matches!(step.set, Some(Arg::Given(_)))
     {
         return Err(format!(
@@ -276,7 +295,9 @@ pub fn command(name: &str, args: &[&str]) -> Result<(), String> {
             "{name} runs any command it is given, so it isn't offered"
         ));
     }
-    if RUNNERS.contains(&low)
+    // `python3.12` is python.
+    let family = low.trim_end_matches(|c: char| c.is_ascii_digit() || c == '.');
+    if (RUNNERS.contains(&low) || RUNNERS.contains(&family))
         && args
             .first()
             .is_none_or(|a| a.starts_with('-') || a.contains('{'))
@@ -300,6 +321,9 @@ mod tests {
         );
         for bad in [
             "Run({macro})",
+            "ActiveWorkbook.FollowHyperlink({url})",
+            "CreateObject({x})",
+            "Range('A1').Formula2R1C1 = {f}",
             "run('A', {x})",
             "Evaluate({x})",
             "ActiveWorkbook.VBProject.Name",
@@ -353,6 +377,7 @@ mod tests {
             ("cmd.exe", ["/c"]),
             ("PowerShell", ["-File"]),
             ("python", ["-c"]),
+            ("python3.12", ["-c"]),
             ("node", ["{x}"]),
             ("x.bat", ["a"]),
             ("C:/Windows/System32/cmd.exe", ["a"]),
