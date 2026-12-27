@@ -1,0 +1,17 @@
+{
+  "name": "words",
+  "about": "A list of words kept by a part of Windows itself, so this runs on any Windows.",
+  "program": { "object": "Scripting.Dictionary", "start": ["CompareMode = 1", "Add('first', 1)"] },
+  "tools": [
+    { "name": "count", "about": "How many", "changes": false, "steps": ["Count"] },
+    { "name": "words", "about": "All", "changes": false, "steps": ["Keys()"] },
+    { "name": "value", "about": "One", "changes": false, "takes": { "word": { "type": "text", "about": "Which" } }, "steps": ["Item({word})"] },
+    {
+      "name": "put", "about": "Adds one", "changes": true,
+      "takes": { "word": { "type": "text", "about": "Which" }, "value": { "type": "number", "about": "Its value" } },
+      "steps": ["Add({word}, {value})"]
+    },
+    { "name": "change", "about": "Sets one", "changes": true, "takes": { "word": { "type": "text", "about": "Which" }, "value": { "type": "table", "about": "Its value" } }, "steps": ["Item({word}) = {value}"] },
+    { "name": "fails", "about": "The end runs even so", "changes": true, "steps": ["Add('temporary', 1)", "Add('temporary', 2)"], "finally": ["Remove('temporary')"] }
+  ]
+}

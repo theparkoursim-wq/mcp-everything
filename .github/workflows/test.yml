@@ -1,0 +1,38 @@
+name: test
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install stable --profile minimal --component clippy
+      - run: cargo test --locked
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo build --release --locked
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcp-everything-${{ runner.os }}-${{ runner.arch }}
+          path: |
+            target/release/mcp-everything
+            target/release/mcp-everything.exe
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+      - run: for d in mcp-everything-*; do chmod +x "$d"/mcp-everything* && (cd "$d" && zip -q "../$d.zip" *); done
+      - run: gh release create "$GITHUB_REF_NAME" mcp-everything-*.zip --title "$GITHUB_REF_NAME" --generate-notes -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

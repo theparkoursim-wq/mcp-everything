@@ -1,0 +1,18 @@
+{
+  "name": "git-history",
+  "about": "Reads the history of a git repository on this computer.",
+  "program": { "command": "git" },
+  "tools": [
+    {
+      "name": "log",
+      "about": "The last commits: hash, date, author and title.",
+      "changes": false,
+      "takes": {
+        "repository": { "type": "folder", "about": "Full path of the repository" },
+        "many": { "type": "whole number", "about": "How many commits", "minimum": 1, "maximum": 200 },
+        "word": { "type": "text", "about": "Only commits with this in their message", "optional": true }
+      },
+      "args": ["--no-pager", "-c", "log.showSignature=false", "-C", "{repository}", "log", "--max-count={many}", "--format=%h %as %an: %s", ["--fixed-strings", "--grep={word}"]]
+    }
+  ]
+}

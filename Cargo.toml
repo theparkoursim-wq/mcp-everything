@@ -1,0 +1,30 @@
+[package]
+name = "mcp-everything"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Give an AI a few safe tools of a program you already have, written as short steps in one file"
+repository = "https://github.com/theparkoursim-wq/mcp-everything"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-registry = "0.6"
+windows = { version = "0.62", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_System_Com",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_JobObjects",
+  "Win32_System_Ole",
+  "Win32_System_Threading",
+  "Win32_System_Variant",
+] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

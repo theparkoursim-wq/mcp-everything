@@ -1,0 +1,8 @@
+{
+  "name": "mcp-everything",
+  "version": "0.1.0",
+  "description": "Connect Claude to a program on your computer through a few safe MCP tools.",
+  "author": { "name": "theparkoursim-wq" },
+  "repository": "https://github.com/theparkoursim-wq/mcp-everything",
+  "license": "MIT"
+}

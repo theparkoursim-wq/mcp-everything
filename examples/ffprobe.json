@@ -1,0 +1,14 @@
+{
+  "name": "media-info",
+  "about": "Says what is inside a video or sound file: length, size, codecs.",
+  "program": { "command": "ffprobe" },
+  "tools": [
+    {
+      "name": "describe",
+      "about": "Length, size and streams of a video or sound file, as JSON.",
+      "changes": false,
+      "takes": { "path": { "type": "file", "about": "Full path of the file" } },
+      "args": ["-v", "error", "-protocol_whitelist", "file", "-show_format", "-show_streams", "-of", "json", "-i", "{path}"]
+    }
+  ]
+}

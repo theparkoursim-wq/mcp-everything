@@ -1,0 +1,9 @@
+{
+  "name": "hangs",
+  "about": "Asks something in a window that nobody sees.",
+  "program": { "object": "Excel.Application", "start": ["DisplayAlerts = false"] },
+  "tools": [
+    { "name": "ask", "about": "Never answers", "changes": false, "seconds": 4, "steps": ["InputBox('Name?')"] },
+    { "name": "version", "about": "Answers", "changes": false, "steps": ["Version"] }
+  ]
+}

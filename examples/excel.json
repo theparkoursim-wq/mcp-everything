@@ -1,0 +1,86 @@
+{
+  "name": "excel",
+  "about": "Reads and fills Excel workbooks on this computer. Start with list_sheets, then used_cells, then read_cells.",
+  "program": {
+    "object": "Excel.Application",
+    "start": ["DisplayAlerts = false", "AskToUpdateLinks = false"]
+  },
+  "tools": [
+    {
+      "name": "list_sheets",
+      "about": "The names of the sheets of a workbook, in order.",
+      "changes": false,
+      "takes": {
+        "path": { "type": "file", "about": "Full path of the workbook", "ends": [".xlsx", ".xlsm", ".xls", ".csv"] }
+      },
+      "steps": ["let book = Workbooks.Open({path}, 0, true, Password:='-')", "book.Worksheets[].Name"],
+      "finally": ["book.Close(false)"]
+    },
+    {
+      "name": "used_cells",
+      "about": "Which cells of a sheet have something in them, such as A1:F200.",
+      "changes": false,
+      "takes": {
+        "path": { "type": "file", "about": "Full path of the workbook", "ends": [".xlsx", ".xlsm", ".xls", ".csv"] },
+        "sheet": { "type": "text", "about": "Name of the sheet" }
+      },
+      "steps": ["let book = Workbooks.Open({path}, 0, true, Password:='-')", "book.Worksheets({sheet}).UsedRange.Address(false, false)"],
+      "finally": ["book.Close(false)"]
+    },
+    {
+      "name": "read_cells",
+      "about": "The values of some cells, as rows. Formulas come as their result.",
+      "changes": false,
+      "takes": {
+        "path": { "type": "file", "about": "Full path of the workbook", "ends": [".xlsx", ".xlsm", ".xls", ".csv"] },
+        "sheet": { "type": "text", "about": "Name of the sheet" },
+        "cells": { "type": "text", "about": "Such as B2 or A1:F50" }
+      },
+      "steps": ["let book = Workbooks.Open({path}, 0, true, Password:='-')", "book.Worksheets({sheet}).Range({cells}).Value"],
+      "finally": ["book.Close(false)"]
+    },
+    {
+      "name": "write_cells",
+      "about": "Writes rows of values into a workbook and saves it. What was in those cells is lost.",
+      "changes": true,
+      "takes": {
+        "path": { "type": "file", "about": "Full path of the workbook", "ends": [".xlsx"] },
+        "sheet": { "type": "text", "about": "Name of the sheet" },
+        "first": { "type": "text", "about": "The top left cell, such as A2" },
+        "rows": { "type": "table", "about": "Rows of values, all of the same length" }
+      },
+      "steps": [
+        "let book = Workbooks.Open({path}, 0, false, Password:='-')",
+        "book.Worksheets({sheet}).Range({first}).Resize({rows.rows}, {rows.columns}).Value = {rows}",
+        "book.Save()"
+      ],
+      "finally": ["book.Close(false)"]
+    },
+    {
+      "name": "new_workbook",
+      "about": "Makes a workbook with one sheet that holds these rows.",
+      "changes": true,
+      "takes": {
+        "path": { "type": "new file", "about": "Full path of the workbook to make", "ends": [".xlsx"] },
+        "rows": { "type": "table", "about": "Rows of values, all of the same length. The first is usually the titles" }
+      },
+      "steps": [
+        "let book = Workbooks.Add(xlWBATWorksheet)",
+        "book.Worksheets(1).Range('A1').Resize({rows.rows}, {rows.columns}).Value = {rows}",
+        "book.SaveAs({path}, xlOpenXMLWorkbook)"
+      ],
+      "finally": ["book.Close(false)"]
+    },
+    {
+      "name": "to_pdf",
+      "about": "Saves a workbook as a PDF, laid out as Excel would print it.",
+      "changes": true,
+      "takes": {
+        "path": { "type": "file", "about": "Full path of the workbook", "ends": [".xlsx", ".xlsm", ".xls"] },
+        "pdf": { "type": "new file", "about": "Full path of the PDF to make", "ends": [".pdf"] }
+      },
+      "steps": ["let book = Workbooks.Open({path}, 0, true, Password:='-')", "book.ExportAsFixedFormat(xlTypePDF, {pdf})"],
+      "finally": ["book.Close(false)"]
+    }
+  ]
+}

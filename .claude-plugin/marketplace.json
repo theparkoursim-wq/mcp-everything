@@ -1,0 +1,8 @@
+{
+  "name": "mcp-everything",
+  "description": "Connect Claude to a program on your computer.",
+  "owner": { "name": "theparkoursim-wq" },
+  "plugins": [
+    { "name": "mcp-everything", "source": "./", "description": "Connect Claude to a program on your computer through a few safe MCP tools." }
+  ]
+}

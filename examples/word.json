@@ -1,0 +1,34 @@
+{
+  "name": "word",
+  "about": "Reads Word documents on this computer and turns them into PDF.",
+  "program": { "object": "Word.Application", "start": ["DisplayAlerts = wdAlertsNone"] },
+  "tools": [
+    {
+      "name": "read_document",
+      "about": "The text of a document.",
+      "changes": false,
+      "takes": { "path": { "type": "file", "about": "Full path of the document", "ends": [".docx", ".doc", ".rtf"] } },
+      "steps": ["let doc = Documents.Open({path}, false, true, false, '-')", "doc.Content.Text"],
+      "finally": ["doc.Close(wdDoNotSaveChanges)"]
+    },
+    {
+      "name": "count",
+      "about": "How many pages a document has when it is laid out.",
+      "changes": false,
+      "takes": { "path": { "type": "file", "about": "Full path of the document", "ends": [".docx", ".doc", ".rtf"] } },
+      "steps": ["let doc = Documents.Open({path}, false, true, false, '-')", "doc.ComputeStatistics(wdStatisticPages)"],
+      "finally": ["doc.Close(wdDoNotSaveChanges)"]
+    },
+    {
+      "name": "to_pdf",
+      "about": "Saves a document as a PDF.",
+      "changes": true,
+      "takes": {
+        "path": { "type": "file", "about": "Full path of the document", "ends": [".docx", ".doc", ".rtf"] },
+        "pdf": { "type": "new file", "about": "Full path of the PDF to make", "ends": [".pdf"] }
+      },
+      "steps": ["let doc = Documents.Open({path}, false, true, false, '-')", "doc.ExportAsFixedFormat({pdf}, wdExportFormatPDF)"],
+      "finally": ["doc.Close(wdDoNotSaveChanges)"]
+    }
+  ]
+}
