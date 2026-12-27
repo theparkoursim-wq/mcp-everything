@@ -78,6 +78,7 @@ const CODE: &[&str] = &[
 
 /// Ways to the program's own code editor. Never.
 const NEVER: &[&str] = &[
+    "getjsobject",
     "vbe",
     "vbproject",
     "vbprojects",

@@ -89,7 +89,7 @@ A command works the same way, with `args` in place of `steps`. See [`git.json`](
 - **Set off macros.** When a program opens Excel for you, Excel runs the macros in the files by default. Here they are off.
 - **Touch your open windows.** It works in a hidden copy of its own, and closes only that one. If the program can't have two copies, it stops and tells you.
 - **Leave things behind.** If the AI app crashes, the hidden copy closes with it. If the program asks something in a window that nobody sees, it is closed when the time is up.
-- **Reach other computers through a path**, or files outside the folders you name with `under`.
+- **Reach other computers through a `file` or `folder` value**, or files outside the folders you name with `under`. Plain `text` values aren't checked for this.
 
 Objects and commands made for running anything (`WScript.Shell`, `cmd`, `powershell`…) are refused.
 
