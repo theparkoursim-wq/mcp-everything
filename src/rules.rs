@@ -332,6 +332,12 @@ mod tests {
             "DoJavaScript({code})",
             "AutomationSecurity = 1",
             "DDEExecute(ch, 'x')",
+            "DDEExecute(1, {x})",
+            "RunCommand({x})",
+            "DoCmd.RunSQL({x})",
+            "Application.Run({macro}, 1)",
+            "GetJSObject()",
+            "doc.GetJSObject().app",
         ] {
             assert!(!ok(bad), "{bad}");
         }
