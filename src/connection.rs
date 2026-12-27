@@ -35,6 +35,7 @@ pub struct Object {
     pub object: String,
     /// Work in the window that is already open, instead of a hidden copy of our own.
     #[serde(default)]
+    #[cfg_attr(not(windows), allow(dead_code))]
     pub use_open: bool,
     /// Steps to take once, after it starts.
     #[serde(default)]
